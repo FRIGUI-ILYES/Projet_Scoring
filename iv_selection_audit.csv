@@ -1,0 +1,20 @@
+﻿Variable,IV,selected_iv,suspect_leakage,selected_final,rejected
+ CRD ,6.007848461575602,True,True,False,True
+Solde_moyen,3.9600557474635556,True,True,False,True
+ PNU ,1.391187033023882,True,True,False,True
+Solde_arrete_bin,1.3386300079084783,True,True,False,True
+Profession,1.2970695105950765,True,True,False,True
+Segmentation commercilale,0.5934850099106194,True,False,True,False
+Catégorie sociale,0.45735323820987683,True,False,True,False
+Code localité,0.39028442601952984,True,False,True,False
+Maturite_bin,0.3840654722993125,True,False,True,False
+Type de revenu,0.35246373396935055,True,False,True,False
+Age_relation_bin,0.3198700306003719,True,False,True,False
+CRD/eng_bin,0.2798224253900015,True,False,True,False
+Segment,0.24826342662325973,True,False,True,False
+Code tribunal,0.19927985074575838,True,False,True,False
+Pays de domiciliation,0.13394266948289613,True,False,True,False
+Etat civil,0.05689713860748566,True,False,True,False
+Nationalité,0.03003116119647599,True,False,True,False
+Engagement_bin,0.016683332496813072,True,False,True,False
+Interdiction cheque,0.0,False,False,False,True

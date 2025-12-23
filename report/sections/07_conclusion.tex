@@ -1,0 +1,23 @@
+\section{Synthèse décisionnelle}
+\paragraph{Tableau de métriques clés.}
+Le Tableau~\ref{tab:key-metrics} fournit les métriques Train/Test.
+Sur Test, l'AUC (\AUCTest{}) et le KS (\KSTest{}) indiquent une discrimination correcte.
+
+\paragraph{Verdict.}
+Au vu des résultats et des contrôles (drift faible, absence de variables constantes WoE, contrôle leakage), le modèle est \textbf{acceptable pour un usage de ranking et de priorisation} \textbf{sous réserve} de validations complémentaires (voir ci-dessous).
+
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Validation temporelle manquante} : un split aléatoire Train/Test ne garantit pas la stabilité dans le temps (risque de rupture de distribution).
+  \item \textbf{Optimisation de seuil} : la sélection de seuil doit être faite sur validation (ou avec une approche coût-bénéfice) pour éviter le biais.
+  \item \textbf{Données manquantes} : \texttt{Date\_naissance} présente des manquants significatifs; l'impact sur le risque peut varier par segment.
+  \item \textbf{Interprétation métier} : sans dictionnaire de données officiel, certaines définitions sont inférées (à confirmer).
+\end{itemize}
+
+\section{Prochaines étapes recommandées}
+\begin{itemize}
+  \item Mettre en place une \textbf{validation temporelle} (train sur périodes anciennes, test sur périodes plus récentes).
+  \item Définir un \textbf{cadre coût/bénéfice} (coût du défaut vs coût de rejet/faux positifs) et choisir un seuil opérationnel.
+  \item Mettre en place un \textbf{monitoring} en production : drift de features/score, PSI, stabilité du taux de défaut par décile.
+  \item Enrichir le modèle avec des variables antérieures à l'événement (vérifier temporalité) et tester alternatives (GBM, XGBoost) tout en conservant la gouvernance.
+\end{itemize}

@@ -1,0 +1,58 @@
+% Custom cover page (page de garde) inspired by the provided template.
+% No company/enterprise logo is included.
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+% --- Top emblem (optional) ---
+\vspace*{1cm}
+\IfFileExists{figures/coat_of_arms.png}{%
+  \includegraphics[width=0.12\textwidth]{figures/coat_of_arms.png}\\[0.8cm]
+}{%
+  \fbox{\parbox[c][1.8cm][c]{0.35\textwidth}{\centering\small Coat of arms\\(optional image)}}\\[0.8cm]
+}
+
+{\small\textbf{Republic of Tunisia}}\\
+{\small Ministry of Higher Education and Scientific Research}\\
+{\small University of Carthage}\\[1.2cm]
+
+% --- University logo (optional) ---
+\IfFileExists{figures/university_logo.png}{%
+  \includegraphics[width=0.32\textwidth]{figures/university_logo.png}\\[1.0cm]
+}{%
+  \fbox{\parbox[c][1.6cm][c]{0.55\textwidth}{\centering\small University logo\\(optional image)}}\\[1.0cm]
+}
+
+{\small Higher School of Statistics and Information Analysis}\\[1.2cm]
+
+% --- School logo (optional) ---
+\IfFileExists{figures/school_logo.png}{%
+  \includegraphics[width=0.22\textwidth]{figures/school_logo.png}\\[1.2cm]
+}{%
+  \fbox{\parbox[c][1.6cm][c]{0.45\textwidth}{\centering\small School logo\\(optional image)}}\\[1.2cm]
+}
+
+{\LARGE\textbf{Academic Project Report}}\\[0.5cm]
+
+{\large Presented by}\\[0.2cm]
+{\Large\textbf{Ilyes Friqui}}\\[1.2cm]
+
+\rule{0.85\textwidth}{0.4pt}\\[0.9cm]
+
+{\Large\textbf{Credit Scoring: Default Prediction at 12 Months}}\\[0.3cm]
+{\normalsize (Logistic regression with WoE/IV, evaluation and scorecard deliverable)}\\[0.9cm]
+
+\rule{0.85\textwidth}{0.4pt}\\[1.2cm]
+
+{\small Supervised by:}\\[0.2cm]
+{\normalsize \textbf{\underline{[Supervisor Name]}}}\\[1.0cm]
+
+{\small Academic year: \underline{[2025/2026]}}\\
+
+\vfill
+
+% NOTE: Company logo intentionally omitted.
+
+\end{center}
+\end{titlepage}

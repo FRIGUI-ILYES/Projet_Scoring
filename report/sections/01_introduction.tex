@@ -1,0 +1,21 @@
+\section{Objectif du projet}
+L'objectif est de construire un modèle de \textbf{scoring crédit} permettant de \textbf{prédire la probabilité de défaut} d'un client à horizon 12 mois.
+
+\paragraph{Usage visé.}
+Le livrable produit (probabilité de défaut \texttt{pd\_pred} et \texttt{score}) est principalement adapté à un usage de \textbf{ranking/priorisation du risque} et à la \textbf{décision} (acceptation/refus, revue manuelle, limites), via un seuil de décision paramétrable. Il peut également servir au \textbf{monitoring} (drift, suivi du taux de défaut par bandes de score).
+
+\section{Définition de la cible}
+La variable cible est \texttt{flag\_défaut} (binaire) définie comme suit :
+\begin{itemize}
+  \item \textbf{Positif (1)} : défaut \`a 12 mois, défini par \texttt{DPD 12M} $\ge 90$ jours.
+  \item \textbf{Négatif (0)} : non défaut (\texttt{DPD 12M} $< 90$).
+\end{itemize}
+Le modèle estime $\mathbb{P}(\text{défaut}=1\mid X)$.
+
+\section{Périmètre et livrable}
+Le présent rapport s'appuie exclusivement sur :
+\begin{itemize}
+  \item le fichier Excel de livraison \texttt{Livrable\_Projet\_Scoring.xlsx} (données \textit{Train/Test}, prédictions \texttt{pd\_pred}, score, tables IV/WoE, coefficients et scorecard) ;
+  \item les figures exportées dans le répertoire \texttt{images/} (et copiées dans \texttt{report/figures/} pour Overleaf).
+\end{itemize}
+Aucun chiffre n'est inventé : tout résultat reporté est calculé à partir du livrable.

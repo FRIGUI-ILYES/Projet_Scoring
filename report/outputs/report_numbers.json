@@ -1,0 +1,47 @@
+{
+  "scope": {
+    "n_total": 5725,
+    "n_train": 4007,
+    "n_test": 1718,
+    "bad_rate_total": 0.020436681222707424,
+    "bad_rate_train": 0.020464187671574745,
+    "bad_rate_test": 0.02037252619324796,
+    "n_features_raw": 29,
+    "n_features_woe": 13
+  },
+  "metrics_train": {
+    "partition": "Train",
+    "n": 4007,
+    "bad_rate": 0.020464187671574745,
+    "auc_roc": 0.8638356377194345,
+    "gini": 0.727671275438869,
+    "ks": 0.6129128475998136,
+    "avg_precision": 0.23769475092272244,
+    "brier": 0.0175380000198317
+  },
+  "metrics_test": {
+    "partition": "Test",
+    "n": 1718,
+    "bad_rate": 0.02037252619324796,
+    "auc_roc": 0.7586962057550293,
+    "gini": 0.5173924115100585,
+    "ks": 0.48062133944486884,
+    "avg_precision": 0.14324675470848622,
+    "brier": 0.018821885560069876
+  },
+  "thresholds": {
+    "thr_f1_opt_test": 0.24000000000000002,
+    "thr_youden_opt_test": 0.02748650031411124
+  },
+  "data_quality": {
+    "id_tiers_duplicates": 0,
+    "constant_cols_woe": [],
+    "leakage_suspects_iv": [
+      " CRD ",
+      "Solde_moyen",
+      " PNU ",
+      "Solde_arrete_bin",
+      "Profession"
+    ]
+  }
+}

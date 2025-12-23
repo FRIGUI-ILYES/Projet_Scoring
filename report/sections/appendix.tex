@@ -1,0 +1,39 @@
+\section{Glossaire}
+\begin{description}
+  \item[AUC ROC] Aire sous la courbe ROC; mesure de ranking indépendante du seuil.
+  \item[Gini] Transformation de l'AUC : $\text{Gini}=2\cdot\text{AUC}-1$.
+  \item[KS] Statistique de Kolmogorov--Smirnov appliquée aux scores : $\max(\mathrm{TPR}-\mathrm{FPR})$.
+  \item[Precision / Recall] Précision $=\frac{TP}{TP+FP}$; rappel $=\frac{TP}{TP+FN}$.
+  \item[F1] Moyenne harmonique précision/rappel : $\frac{2PR}{P+R}$.
+  \item[Average Precision (AP)] Aire sous la courbe Precision--Recall (PR-AUC); utile en classe rare.
+  \item[Calibration] Qualité probabiliste : la PD prédite correspond-elle au taux de défaut observé ?
+  \item[Brier score] Erreur quadratique moyenne des probabilités : $\frac{1}{n}\sum (\hat p_i - y_i)^2$.
+  \item[Lift] Gain relatif de performance par rapport à une stratégie aléatoire (par déciles de score ou AP vs prévalence).
+  \item[Leakage] Fuite de cible : variable contenant de l'information future ou trop proche de la cible.
+  \item[Overfitting] Sur-apprentissage : performance élevée sur Train mais dégradée sur Test.
+\end{description}
+
+\section{Dictionnaire de variables (hypothèses)}
+En l'absence d'un dictionnaire officiel, les définitions ci-dessous sont \textbf{inférées} à partir des noms :
+\begin{itemize}
+  \item \texttt{DPD 12M} : Days Past Due sur 12 mois (retard de paiement maximal sur l'horizon).
+  \item \texttt{ CRD } : Crédit Restant Dû (montant restant).
+  \item \texttt{ PNU } : Prêt Non Utilisé (marge de crédit disponible).
+  \item \texttt{Engagement} : exposition totale/engagement global.
+  \item \texttt{CRD/eng}, \texttt{CRD/gar} : ratios d'exposition.
+  \item \texttt{Segmentation commercilale}, \texttt{Segment} : segmentations business.
+  \item \texttt{Code localité}, \texttt{Code tribunal} : codes géographiques/administratifs.
+\end{itemize}
+
+\section{Dictionnaire automatique (depuis le livrable)}
+Le tableau ci-dessous est \textbf{généré automatiquement} à partir de \texttt{Data\_Complete} : type pandas, rôle (inféré), taux de manquants et cardinalité.
+Il sert d'annexe descriptive et ne remplace pas un dictionnaire métier officiel.
+
+\input{tables/data_dictionary.tex}
+
+\section{Tables du livrable}
+\paragraph{\texttt{IV\_Table}.} Valeurs IV, indicateurs de sélection et de suspicion de leakage.
+
+\paragraph{\texttt{Scorecard\_Grid}.} Grille de scorecard : variable, modalité/bin, WoE, coefficient et points.
+
+\paragraph{Reproductibilité.} Les tables LaTeX de ce rapport sont générées automatiquement depuis le livrable via le script \texttt{report/generate\_report\_assets.py}.

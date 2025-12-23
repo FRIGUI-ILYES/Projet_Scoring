@@ -1,0 +1,46 @@
+\section{Source et structure des données}
+La feuille \texttt{Data\_Complete} contient l'ensemble des observations avec :
+\begin{itemize}
+  \item des variables explicatives \`a granularité client/observation ;
+  \item la cible \texttt{flag\_défaut} ;
+  \item la partition \texttt{Partition} (\texttt{Train} / \texttt{Test}) ;
+  \item la probabilité prédite \texttt{pd\_pred} et le \texttt{score} (transformation monotone du logit).
+\end{itemize}
+
+\paragraph{Taille et split.}
+Le périmètre total est de \NTotal{} observations, avec \NTrain{} en Train et \NTest{} en Test.
+Le taux de défaut est de \BadRateTotal{} au global (Train: \BadRateTrain{}, Test: \BadRateTest{}), indiquant une \textbf{classe rare} (fort déséquilibre).
+
+\section{Nature des variables}
+\paragraph{Variables brutes (Data\_Complete).}
+Le dataset contient un mélange de variables :
+\begin{itemize}
+  \item numériques (ex. \texttt{Engagement}, \texttt{Garantie\_max}, \texttt{Age\_relation}) ;
+  \item catégorielles (ex. \texttt{Segment}, \texttt{Profession}, \texttt{Code localité}) ;
+  \item certaines variables à format \textit{texte} mais sémantiquement numériques (ex. \texttt{ CRD }, \texttt{ PNU }) ; cela impose une normalisation (séparateurs, symboles ``-'' etc.) avant usage direct.
+\end{itemize}
+
+\paragraph{Variables de modélisation (WoE).}
+La feuille \texttt{Train\_Test\_Result} contient les \NFeaturesWoe{} variables explicatives finales encodées en WoE (Weight of Evidence) :
+\begin{itemize}
+  \item \texttt{Segmentation commercilale}, \texttt{Catégorie sociale}, \texttt{Code localité}, \texttt{Maturite\_bin}, \texttt{Type de revenu},
+  \item \texttt{Age\_relation\_bin}, \texttt{CRD/eng\_bin}, \texttt{Segment}, \texttt{Code tribunal}, \texttt{Pays de domiciliation},
+  \item \texttt{Etat civil}, \texttt{Nationalité}, \texttt{Engagement\_bin}.
+\end{itemize}
+Ces variables sont toutes numériques après encodage WoE.
+
+\section{Valeurs manquantes et doublons}
+\paragraph{Valeurs manquantes.}
+Les taux de manquants observés dans \texttt{Data\_Complete} sont synthétisés dans le Tableau~\ref{tab:missing-top15}. On constate notamment une variable \texttt{Date\_naissance} avec environ 30\% de valeurs manquantes.
+
+\input{tables/missing_top15.tex}
+
+\paragraph{Doublons.}
+Sur \texttt{id\_tiers}, aucun doublon n'est détecté dans \texttt{Data\_Complete} après la phase de déduplication (voir audit).
+
+\section{Outliers (détection indicative)}
+La détection d'outliers nécessite des variables numériques correctement typées et une analyse métier (valeurs plausibles, unités, plafonds). Dans ce projet, le livrable met l'accent sur une modélisation WoE; les outliers sont donc abordés de façon prudente et doivent être complétés par :
+\begin{itemize}
+  \item une standardisation des formats numériques (notamment \texttt{ CRD }, \texttt{ PNU }, \texttt{Solde\_moyen}) ;
+  \item des contrôles de bornes métier (ex. engagement, revenus, durées, âges).
+\end{itemize}

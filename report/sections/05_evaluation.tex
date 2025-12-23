@@ -1,0 +1,87 @@
+\section{Discrimination}
+Les métriques de discrimination sont présentées dans le Tableau~\ref{tab:key-metrics}.
+
+\input{tables/key_metrics.tex}
+
+\paragraph{Lecture.}
+Sur Test, l'AUC ROC vaut \AUCTest{} (Gini \GiniTest{}), ce qui indique une capacité de ranking \textbf{correcte} compte tenu d'un taux de défaut \textasciitilde 2\%.
+L'Average Precision (AP) sur Test vaut \APTest{}, à interpréter relativement à la prévalence (classe rare) : l'AP est plus informative que l'AUC dans ce contexte.
+
+\section{Qualité au seuil (décision)}
+Le seuil 0.5 est rarement pertinent en classe rare, car il produit souvent très peu de positifs prédits.
+Le Tableau~\ref{tab:threshold-metrics} présente :
+\begin{itemize}
+  \item le seuil standard 0.5,
+  \item un seuil maximisant la F1 sur Test (\ThrFOneOpt{}),
+  \item un seuil maximisant le critère de Youden sur Test (\ThrYoudenOpt{}).
+\end{itemize}
+
+\input{tables/threshold_metrics.tex}
+
+\paragraph{Interprétation.}
+L'optimisation F1 permet d'obtenir un compromis précision/rappel plus opérationnel. En revanche, l'optimisation de seuil \textbf{sur Test} doit être considérée comme indicative : en production, il faut optimiser sur un jeu de validation séparé (ou via cross-validation) puis figer le seuil.
+
+\section{Calibration}
+La calibration est évaluée via le \textbf{Brier score} (Tableau~\ref{tab:key-metrics}). Un Brier plus faible indique de meilleures probabilités.
+Avec une classe rare, la calibration peut être fragile; une calibration post-hoc (Platt/sigmoïde ou isotonic) est envisageable si des écarts systématiques sont observés.
+
+\section{Courbes et figures}
+Les figures suivantes sont issues du pipeline et référencées pour l'analyse :
+\begin{itemize}
+  \item valeurs manquantes : Figure~\ref{fig:missingness}
+  \item distribution de la cible : Figure~\ref{fig:target}
+  \item effet SMOTE : Figure~\ref{fig:smote}
+  \item corrélation WoE : Figure~\ref{fig:corr}
+  \item ROC : Figure~\ref{fig:roc}
+  \item PR : Figure~\ref{fig:pr}
+  \item calibration : Figure~\ref{fig:cal}
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/01_missing_values.png}
+  \caption{Heatmap des valeurs manquantes.}
+  \label{fig:missingness}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/01b_target_distribution.png}
+  \caption{Distribution de la cible (défaut vs non défaut).}
+  \label{fig:target}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/02_resampling_check.png}
+  \caption{Impact du rééquilibrage SMOTE (Train).}
+  \label{fig:smote}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/03_correlation_matrix_fixed.png}
+  \caption{Matrice de corrélation des variables WoE.}
+  \label{fig:corr}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/04_roc_curve.png}
+  \caption{Courbe ROC (Test) du modèle logistique.}
+  \label{fig:roc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/05_pr_curve.png}
+  \caption{Courbe Precision-Recall (Test).}
+  \label{fig:pr}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/06_calibration_curve.png}
+  \caption{Courbe de calibration (Test).}
+  \label{fig:cal}
+\end{figure}

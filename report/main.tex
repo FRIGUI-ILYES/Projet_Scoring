@@ -1,0 +1,71 @@
+ \documentclass[11pt,a4paper]{report}
+
+% -------------------- Packages (Overleaf-compatible) --------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{siunitx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+% -------------------- Inputs auto-générés --------------------
+\input{outputs/numbers.tex}
+
+\title{Rapport de Projet de Credit Scoring \\ \large Modèle de prédiction du défaut à 12 mois}
+\author{Projet réalisé à partir du livrable \texttt{Livrable\_Projet\_Scoring.xlsx}}
+\date{\today}
+
+\begin{document}
+\input{titlepage.tex}
+
+\pagenumbering{roman}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction et contexte}
+\input{sections/01_introduction.tex}
+
+\chapter{Données et prétraitement}
+\input{sections/02_data.tex}
+
+\chapter{Audit des données}
+\input{sections/03_data_audit.tex}
+
+\chapter{Modélisation}
+\input{sections/04_modeling.tex}
+
+\chapter{Évaluation et performances}
+\input{sections/05_evaluation.tex}
+
+\chapter{Interprétation et cohérence métier}
+\input{sections/06_interpretability.tex}
+
+\chapter{Conclusion, limites et recommandations}
+\input{sections/07_conclusion.tex}
+
+\appendix
+\chapter{Annexes}
+\input{sections/appendix.tex}
+
+\end{document}

@@ -1,0 +1,45 @@
+\section{Importance des variables (coefficients)}
+La régression logistique étant linéaire en WoE, l'importance peut être analysée via les coefficients (effet sur le log-odds de défaut).
+Le Tableau~\ref{tab:coef-top10} présente les variables les plus influentes en valeur absolue.
+
+\input{tables/coef_top10.tex}
+
+\paragraph{Sens des signes.}
+Dans ce projet, le WoE est défini comme $\ln(\%Good/\%Bad)$.
+Ainsi, un WoE négatif correspond à une modalité plus ``mauvaise'' (plus de défauts relatifs).
+Des coefficients négatifs (ce qui est le cas pour les principales variables) impliquent :
+\begin{itemize}
+  \item modalité ``bonne'' (WoE $>0$) $\Rightarrow$ contribution négative au logit $\Rightarrow$ PD plus faible,
+  \item modalité ``mauvaise'' (WoE $<0$) $\Rightarrow$ contribution positive au logit $\Rightarrow$ PD plus élevée.
+\end{itemize}
+Ce comportement est cohérent avec l'intuition scoring.
+
+\section{Score bands / lift}
+Le tableau des déciles (feuille \texttt{Score\_Bands}) permet d'évaluer la concentration du risque par bande de score.
+
+\input{tables/score_bands.tex}
+
+\paragraph{Lecture.}
+On attend généralement un taux de défaut observé plus élevé dans les déciles de score faible (risque élevé).
+Une monotonie parfaite n'est pas garantie (échantillon fini, classe rare), mais la tendance globale doit être décroissante.
+
+\section{Robustesse par segment (si calculable)}
+Lorsque le nombre d'événements est suffisant, l'AUC peut être calculée par segment (Test) pour vérifier une robustesse minimale.
+
+\input{tables/segment_auc.tex}
+
+\section{Vérification logique (métier + statistique)}
+Sur la base des éléments disponibles (variables, WoE, coefficients, performances), les résultats semblent \textbf{globalement logiques} pour les raisons suivantes :
+\begin{enumerate}
+  \item \textbf{Classe rare traitée correctement en évaluation} : l'usage d'AP/PR complète l'AUC, cohérent avec une prévalence \textasciitilde 2\%.
+  \item \textbf{Écart Train/Test raisonnable} : AUC Train \AUCTrain{} vs AUC Test \AUCTest{} suggère un sur-apprentissage modéré mais non extrême.
+  \item \textbf{Contrôle explicite du leakage} : exclusion des variables IV>1.0 réduit le risque de modèle ``trop bon pour être vrai''.
+  \item \textbf{Signes cohérents avec WoE} : WoE $\ln(\%Good/\%Bad)$ et coefficients majoritairement négatifs induisent une PD plus élevée pour des modalités associées au défaut.
+  \item \textbf{Score monotone} : le score est construit pour être inversement corrélé à la PD, ce qui est vérifié dans le pipeline.
+\end{enumerate}
+
+\paragraph{Points de vigilance.}
+\begin{itemize}
+  \item L'optimisation de seuil sur Test doit être remplacée par une optimisation sur validation.
+  \item Les variables brutes au format texte (ex. \texttt{ CRD }, \texttt{ PNU }) doivent être gouvernées (typage, contrôles) si elles sont destinées à être utilisées directement dans des modèles futurs.
+\end{itemize}

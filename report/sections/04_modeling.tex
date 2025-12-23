@@ -1,0 +1,32 @@
+\section{Choix méthodologiques}
+Le modèle final est une \textbf{régression logistique} entraînée sur des variables \textbf{encodées WoE} et sélectionnées via \textbf{Information Value (IV)}.
+
+\subsection{Encodage WoE}
+Pour une modalité $m$ d'une variable $X$ :
+\[
+\mathrm{WoE}(m)=\ln\left(\frac{\%Good(m)+\varepsilon}{\%Bad(m)+\varepsilon}\right)
+\]
+avec $\varepsilon$ un petit terme de lissage pour éviter les divisions par zéro.
+Un WoE positif indique une modalité associée à une plus forte proportion de ``bons'' (non défaut) que de ``mauvais'' (défaut).
+
+\subsection{Sélection par IV et contrôle du leakage}
+Les variables candidates sont évaluées via IV. Une règle de sélection finale est appliquée :
+\begin{itemize}
+  \item conserver les variables avec IV $> 0.002$ ;
+  \item exclure les variables suspectées de fuite de cible : IV $> 1.0$.
+\end{itemize}
+
+\subsection{Gestion du déséquilibre}
+Une stratégie SMOTE est disponible dans le pipeline (sur Train uniquement) pour comparaison. Dans le livrable final, la performance Test indique que la version \textbf{sans SMOTE} est plus stable sur ce dataset (ce point est détaillé en évaluation).
+
+\section{Score et scorecard}
+Le modèle produit un logit :
+\[
+\text{logit}(x)=\beta_0 + \sum_{j} \beta_j \cdot \mathrm{WoE}_j(x).
+\]
+La probabilité de défaut est :
+\[
+\mathrm{PD}(x)=\frac{1}{1+e^{-\text{logit}(x)}}.
+\]
+Le \textbf{score} est une transformation monotone de la PD afin d'obtenir une échelle interprétable (score élevé = risque faible).
+Les points par variable/modalité sont fournis dans la feuille \texttt{Scorecard\_Grid}.

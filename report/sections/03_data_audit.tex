@@ -1,0 +1,40 @@
+\section{Qualité des données}
+\subsection{Constantes et anomalies simples}
+Aucune variable WoE constante n'est détectée dans \texttt{Train\_Test\_Result} (toutes les variables apportent une variabilité).
+
+\subsection{Fuite de cible potentielle (leakage) via IV}
+L'analyse par \textbf{Information Value (IV)} est utilisée comme signal de suspicion de fuite (variables trop ``parfaites'').
+Une règle conservatrice est appliquée : \textbf{IV $> 1.0$} $\Rightarrow$ variable suspecte (à investiguer, souvent liée à une information post-événement ou trop proche de la cible).
+
+\input{tables/leakage_suspects.tex}
+
+\paragraph{Interprétation.}
+La présence de ces variables doit être analysée avec les dates (quand la variable est-elle observée ?) et la logique métier.
+Dans le pipeline final, ces variables suspectes sont exclues de la modélisation.
+
+\section{Cohérence Train vs Test (drift)}
+Pour détecter un éventuel \textit{dataset shift}, on compare les moyennes des variables WoE Train vs Test.
+On utilise un indicateur simple :
+\[
+\text{drift}(X) = \frac{|\mu_{train}-\mu_{test}|}{\sigma_{train}}.
+\]
+Le Tableau~\ref{tab:drift-top10} présente les 10 variables avec le drift le plus élevé.
+
+\input{tables/drift_top10.tex}
+
+\paragraph{Conclusion drift.}
+Les drifts observés sont faibles (ordre de grandeur \textit{très} inférieur à 1 pour les variables en tête), ce qui suggère une bonne cohérence entre Train et Test au sens de ces statistiques descriptives.
+
+\section{Problèmes détectés, impact probable, recommandations}
+\begin{longtable}{p{0.28\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Problème détecté} & \textbf{Impact probable} & \textbf{Recommandations}\\
+\midrule
+\endhead
+Classe rare (\textasciitilde 2\% défaut) & Modèle sensible aux seuils; précision faible aux faibles recalls; AUC peut rester correcte mais la décision au seuil 0.5 est inadaptée & Utiliser PR-AUC/AP, optimiser le seuil selon objectif (coût, capacité de traitement); envisager pondération de classes, calibration, validation temporelle\\
+Variables à IV très élevé (suspect leakage) & Risque de performance artificielle si information post-défaut; modèle non déployable & Vérifier la temporalité; exclure ces variables (déjà fait) ou reconstruire en version ``au moment de l'octroi''\\
+Valeurs manquantes sur \texttt{Date\_naissance} & Biais potentiels si corrélé au risque ou à un segment; perte d'information & Imputation robuste, création d'indicateur de manquant, ou exclusion si non fiable\\
+Variables numériques en format texte (séparateurs, ``-'') & Erreurs de parsing; instabilité d'EDA; interprétation délicate des distributions & Normalisation systématique des formats (replace, locale), typage strict et contrôles de bornes\\
+Optimisation de seuil sur Test & Surestimation de la qualité décisionnelle (biais d'évaluation) & Réserver un jeu de validation (ou CV), optimiser sur validation puis reporter sur Test uniquement\\
+\bottomrule
+\end{longtable}
