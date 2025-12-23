@@ -9,6 +9,11 @@
     "n_features_raw": 29,
     "n_features_woe": 13
   },
+  "scope_raw": {
+    "n_raw": 5752,
+    "bad_rate_raw": 0.02086230876216968,
+    "id_tiers_duplicates_raw": 27
+  },
   "metrics_train": {
     "partition": "Train",
     "n": 4007,

@@ -17,6 +17,7 @@ from sklearn.metrics import (
 
 
 XLSX_PATH = r"c:\Users\ilyes\OneDrive\Desktop\scoring\Livrable_Projet_Scoring.xlsx"
+RAW_CSV_PATH = r"c:\Users\ilyes\OneDrive\Desktop\scoring\Base\base_SNI.csv"
 OUT_DIR = r"c:\Users\ilyes\OneDrive\Desktop\scoring\report\outputs"
 TABLES_DIR = r"c:\Users\ilyes\OneDrive\Desktop\scoring\report\tables"
 
@@ -175,6 +176,27 @@ def main() -> None:
     score_bands = pd.read_excel(XLSX_PATH, sheet_name="Score_Bands")
 
     # ----------------------
+    # Raw dataset (avant prétraitement) — calculs EDA de base
+    # ----------------------
+    raw_scope: Dict[str, Any] = {
+        "n_raw": None,
+        "bad_rate_raw": None,
+        "id_tiers_duplicates_raw": None,
+    }
+    raw_missing_top15 = pd.DataFrame({"variable": [], "missing_rate_pct": []})
+    if os.path.exists(RAW_CSV_PATH):
+        raw_df = pd.read_csv(RAW_CSV_PATH)
+        raw_scope["n_raw"] = int(len(raw_df))
+        if "DPD 12M" in raw_df.columns:
+            raw_scope["bad_rate_raw"] = float((raw_df["DPD 12M"] >= 90).mean())
+        if "id_tiers" in raw_df.columns:
+            raw_scope["id_tiers_duplicates_raw"] = int(raw_df.duplicated(subset=["id_tiers"]).sum())
+
+        raw_missing = (raw_df.isna().mean() * 100.0).sort_values(ascending=False).reset_index()
+        raw_missing.columns = ["variable", "missing_rate_pct"]
+        raw_missing_top15 = raw_missing.head(15).copy()
+
+    # ----------------------
     # Dataset scope
     # ----------------------
     # Constant cols (WoE table)
@@ -299,6 +321,7 @@ def main() -> None:
     # ----------------------
     out = {
         "scope": scope,
+        "scope_raw": raw_scope,
         "metrics_train": asdict(m_train),
         "metrics_test": asdict(m_test),
         "thresholds": {"thr_f1_opt_test": float(thr_f1), "thr_youden_opt_test": float(thr_youden)},
@@ -319,6 +342,9 @@ def main() -> None:
     numbers_tex = "".join(
         [
             "% Auto-generated: do not edit manually\n",
+            "\\newcommand{\\NRaw}{%s}\n" % (str(raw_scope.get("n_raw")) if raw_scope.get("n_raw") is not None else "non disponible"),
+            "\\newcommand{\\BadRateRaw}{%s}%%\n" % ("non disponible" if raw_scope.get("bad_rate_raw") is None else _latex_num(100.0 * float(raw_scope["bad_rate_raw"]), 2)),
+            "\\newcommand{\\DupRaw}{%s}\n" % (str(raw_scope.get("id_tiers_duplicates_raw")) if raw_scope.get("id_tiers_duplicates_raw") is not None else "non disponible"),
             "\\newcommand{\\NTotal}{%d}\n" % scope["n_total"],
             "\\newcommand{\\NTrain}{%d}\n" % scope["n_train"],
             "\\newcommand{\\NTest}{%d}\n" % scope["n_test"],
@@ -407,11 +433,19 @@ def main() -> None:
     missing_top = missing.head(15).copy()
     missing_top_tex = _to_latex_table(
         missing_top[["variable", "missing_rate_pct"]],
-        caption=r"Top 15 variables par taux de valeurs manquantes (Data\_Complete).",
+        caption=r"Top 15 variables par taux de valeurs manquantes (après prétraitement, dans Data\_Complete).",
         label="tab:missing-top15",
         float_fmt="%.2f",
     )
     _write_text(os.path.join(TABLES_DIR, "missing_top15.tex"), missing_top_tex)
+
+    raw_missing_tex = _to_latex_table(
+        raw_missing_top15,
+        caption=r"Top 15 variables par taux de valeurs manquantes (avant prétraitement, base\_SNI.csv).",
+        label="tab:missing-raw-top15",
+        float_fmt="%.2f",
+    )
+    _write_text(os.path.join(TABLES_DIR, "missing_raw_top15.tex"), raw_missing_tex)
 
     # 5) Leakage suspects IV
     if leakage_suspects:

@@ -1,58 +1,71 @@
-% Custom cover page (page de garde) inspired by the provided template.
-% No company/enterprise logo is included.
+% --- Page de garde (compacte et plus professionnelle) ---
+% Requis dans le préambule :
+% \usepackage{graphicx}
 
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
 
-% --- Top emblem (optional) ---
-\vspace*{1cm}
-\IfFileExists{figures/coat_of_arms.png}{%
-  \includegraphics[width=0.12\textwidth]{figures/coat_of_arms.png}\\[0.8cm]
-}{%
-  \fbox{\parbox[c][1.8cm][c]{0.35\textwidth}{\centering\small Coat of arms\\(optional image)}}\\[0.8cm]
+% ---------- Réglages d'espacement (à ajuster) ----------
+\newcommand{\TopMargin}{0.6cm}
+\newcommand{\LogoGap}{0.45cm}     % espace entre logo et bloc suivant
+\newcommand{\BlockGap}{0.70cm}    % espace entre “blocs” (texte/section)
+\newcommand{\RuleGap}{0.55cm}     % espace autour des règles horizontales
+
+% ---------- Réglages tailles logos ----------
+\newcommand{\WCoat}{0.10\textwidth}
+\newcommand{\WUniv}{0.28\textwidth}
+\newcommand{\WSchool}{0.20\textwidth}
+
+% ---------- Macro utilitaire (sans parenthèses) ----------
+\newcommand{\MaybeLogo}[3]{%
+  % #1=chemin  #2=largeur  #3=texte placeholder
+  \IfFileExists{#1}{%
+    \includegraphics[width=#2]{#1}%
+  }{%
+    \fbox{\parbox[c][1.2cm][c]{0.60\textwidth}{\centering\small #3}}%
+  }%
 }
 
-{\small\textbf{Republic of Tunisia}}\\
-{\small Ministry of Higher Education and Scientific Research}\\
-{\small University of Carthage}\\[1.2cm]
+\vspace*{\TopMargin}
 
-% --- University logo (optional) ---
-\IfFileExists{figures/university_logo.png}{%
-  \includegraphics[width=0.32\textwidth]{figures/university_logo.png}\\[1.0cm]
-}{%
-  \fbox{\parbox[c][1.6cm][c]{0.55\textwidth}{\centering\small University logo\\(optional image)}}\\[1.0cm]
-}
+% ---------- Emblème + en-tête institutionnel ----------
+\MaybeLogo{figures/coat_of_arms.png}{\WCoat}{Emblème (image optionnelle)}\\[\LogoGap]
 
-{\small Higher School of Statistics and Information Analysis}\\[1.2cm]
+{\small\textbf{République Tunisienne}}\\[-1pt]
+{\small Ministère de l’Enseignement Supérieur et de la Recherche Scientifique}\\[-1pt]
+{\small Université de Carthage}\\[\BlockGap]
 
-% --- School logo (optional) ---
-\IfFileExists{figures/school_logo.png}{%
-  \includegraphics[width=0.22\textwidth]{figures/school_logo.png}\\[1.2cm]
-}{%
-  \fbox{\parbox[c][1.6cm][c]{0.45\textwidth}{\centering\small School logo\\(optional image)}}\\[1.2cm]
-}
+% ---------- Logo université ----------
+\MaybeLogo{figures/university_logo.png}{\WUniv}{Logo Université (image optionnelle)}\\[\LogoGap]
 
-{\LARGE\textbf{Academic Project Report}}\\[0.5cm]
+{\small École Supérieure de la Statistique et de l’Analyse de l’Information}\\[\BlockGap]
 
-{\large Presented by}\\[0.2cm]
-{\Large\textbf{Ilyes Friqui}}\\[1.2cm]
+% ---------- Logo école ----------
+\MaybeLogo{figures/school_logo.png}{\WSchool}{Logo ESSAI (image optionnelle)}\\[\BlockGap]
 
-\rule{0.85\textwidth}{0.4pt}\\[0.9cm]
+% ---------- Type de rapport ----------
+{\Large\textbf{Rapport de projet académique}}\\[0.35cm]
 
-{\Large\textbf{Credit Scoring: Default Prediction at 12 Months}}\\[0.3cm]
-{\normalsize (Logistic regression with WoE/IV, evaluation and scorecard deliverable)}\\[0.9cm]
+{\normalsize Présenté par}\\[0.15cm]
+{\large\textbf{Ilyes Friqui \;et\; Elyes Belhassen}}\\[\RuleGap]
 
-\rule{0.85\textwidth}{0.4pt}\\[1.2cm]
+% ---------- Titre du projet ----------
+\rule{0.86\textwidth}{0.6pt}\\[0.40cm]
 
-{\small Supervised by:}\\[0.2cm]
-{\normalsize \textbf{\underline{[Supervisor Name]}}}\\[1.0cm]
+{\Large\textbf{Modèle de credit scoring pour la prédiction du défaut}}\\[0.25cm]
+{\small (Régression logistique avec WoE/IV, évaluation et livrable scorecard)}\\[0.50cm]
 
-{\small Academic year: \underline{[2025/2026]}}\\
+\rule{0.86\textwidth}{0.6pt}\\[\BlockGap]
+
+% ---------- Encadrement + année ----------
+{\small Encadré par :}\\[0.15cm]
+{\normalsize \textbf{Madame Yasmin CHAMMAM}}\\[0.55cm]
+
+{\small Année universitaire : \textbf{2025/2026}}\\
 
 \vfill
-
-% NOTE: Company logo intentionally omitted.
+% Logo entreprise volontairement omis
 
 \end{center}
 \end{titlepage}

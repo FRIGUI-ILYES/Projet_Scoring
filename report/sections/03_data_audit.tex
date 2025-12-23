@@ -2,6 +2,9 @@
 \subsection{Constantes et anomalies simples}
 Aucune variable WoE constante n'est détectée dans \texttt{Train\_Test\_Result} (toutes les variables apportent une variabilité).
 
+\subsection{Doublons (avant vs après)}
+Dans le fichier brut \texttt{Base/base\_SNI.csv}, des doublons sur \texttt{id\_tiers} peuvent exister (\DupRaw{}). Le dataset livré \texttt{Data\_Complete} ne contient pas de doublons \texttt{id\_tiers}, ce qui indique qu'une déduplication a été appliquée dans le pipeline.
+
 \subsection{Fuite de cible potentielle (leakage) via IV}
 L'analyse par \textbf{Information Value (IV)} est utilisée comme signal de suspicion de fuite (variables trop ``parfaites'').
 Une règle conservatrice est appliquée : \textbf{IV $> 1.0$} $\Rightarrow$ variable suspecte (à investiguer, souvent liée à une information post-événement ou trop proche de la cible).

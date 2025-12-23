@@ -8,7 +8,8 @@ La feuille \texttt{Data\_Complete} contient l'ensemble des observations avec :
 \end{itemize}
 
 \paragraph{Taille et split.}
-Le périmètre total est de \NTotal{} observations, avec \NTrain{} en Train et \NTest{} en Test.
+Le périmètre \textbf{brut} (avant prétraitement) est de \NRaw{} observations (taux de défaut brut \BadRateRaw{}), d'après \texttt{Base/base\_SNI.csv}.
+Le périmètre \textbf{final livré} (après prétraitement et scoring) est de \NTotal{} observations, avec \NTrain{} en Train et \NTest{} en Test.
 Le taux de défaut est de \BadRateTotal{} au global (Train: \BadRateTrain{}, Test: \BadRateTest{}), indiquant une \textbf{classe rare} (fort déséquilibre).
 
 \section{Nature des variables}
@@ -30,8 +31,13 @@ La feuille \texttt{Train\_Test\_Result} contient les \NFeaturesWoe{} variables e
 Ces variables sont toutes numériques après encodage WoE.
 
 \section{Valeurs manquantes et doublons}
-\paragraph{Valeurs manquantes.}
-Les taux de manquants observés dans \texttt{Data\_Complete} sont synthétisés dans le Tableau~\ref{tab:missing-top15}. On constate notamment une variable \texttt{Date\_naissance} avec environ 30\% de valeurs manquantes.
+\paragraph{Valeurs manquantes (avant prétraitement).}
+Le Tableau~\ref{tab:missing-raw-top15} présente les variables les plus manquantes dans le fichier brut \texttt{Base/base\_SNI.csv}.
+
+\input{tables/missing_raw_top15.tex}
+
+\paragraph{Valeurs manquantes (après prétraitement).}
+Le Tableau~\ref{tab:missing-top15} présente les manquants dans le livrable \texttt{Data\_Complete}, donc \textbf{après} imputation/nettoyage. Cela explique pourquoi de nombreuses colonnes apparaissent à 0\%.
 
 \input{tables/missing_top15.tex}
 
